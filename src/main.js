@@ -1,5 +1,5 @@
-import { LakesideRenderer, LOOP_DURATION } from './renderer.js';
-import { AmbientAudio } from './audio.js';
+import { LakesideRenderer, LOOP_DURATION } from './renderer.js?v=2';
+import { AmbientAudio } from './audio.js?v=2';
 
 const SEASON_ANCHORS = {
   summer: { start: 0.0, end: 4.8 },
