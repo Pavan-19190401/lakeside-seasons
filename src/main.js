@@ -1,5 +1,4 @@
 import { LakesideRenderer, LOOP_DURATION } from './renderer.js';
-import { CodePanel } from './codePanel.js';
 import { AmbientAudio } from './audio.js';
 
 const SEASON_ANCHORS = {
@@ -9,9 +8,9 @@ const SEASON_ANCHORS = {
 };
 
 const SEASON_COLORS = {
-  summer: { dot: '#68d391', glow: 'rgba(104, 211, 145, 0.65)', text: '#a4e4b5' },
-  autumn: { dot: '#f6ad55', glow: 'rgba(246, 173, 85, 0.65)', text: '#fbd38d' },
-  winter: { dot: '#90cdf4', glow: 'rgba(144, 205, 244, 0.65)', text: '#bee3f8' },
+  summer: { text: '#a4e4b5' },
+  autumn: { text: '#fbd38d' },
+  winter: { text: '#bee3f8' },
 };
 
 const canvas = document.getElementById('sceneCanvas');
@@ -21,12 +20,6 @@ const hudSparkles = document.getElementById('hudSparkles');
 const hudParticleLabel = document.getElementById('hudParticleLabel');
 const hudParticles = document.getElementById('hudParticles');
 const hudSwing = document.getElementById('hudSwing');
-const seasonDot = document.getElementById('seasonDot');
-const statusDot = document.getElementById('statusDot');
-const statusText = document.getElementById('statusText');
-
-const codePanelEl = document.getElementById('codePanel');
-const codeScrollEl = document.getElementById('codeScroll');
 
 const seasonButtons = Array.from(document.querySelectorAll('[data-season]'));
 const playPauseBtn = document.getElementById('playPauseBtn');
@@ -49,7 +42,6 @@ const copyLinkBtn = document.getElementById('copyLinkBtn');
 const nativeShareBtn = document.getElementById('nativeShareBtn');
 
 const renderer = new LakesideRenderer(canvas);
-const codePanel = new CodePanel(codePanelEl, codeScrollEl);
 const audio = new AmbientAudio();
 
 // Parse URL params for personalized link sharing
@@ -95,8 +87,6 @@ seasonButtons.forEach((btn) => {
 playPauseBtn.addEventListener('click', () => {
   paused = !paused;
   playPauseBtn.textContent = paused ? 'play' : 'pause';
-  statusText.textContent = paused ? 'paused · 30 fps' : 'running · 30 fps';
-  statusDot.style.opacity = paused ? '0.4' : '1';
 });
 
 soundBtn.addEventListener('click', () => {
@@ -197,9 +187,6 @@ function updateHUD(stats, timeSec) {
   const sc = SEASON_COLORS[stats.season];
   if (sc) {
     hudSeason.style.color = sc.text;
-    seasonDot.style.background = sc.dot;
-    seasonDot.style.boxShadow = `0 0 8px ${sc.glow}`;
-    statusDot.style.color = sc.dot;
   }
 }
 
@@ -225,11 +212,9 @@ function step(now) {
 
   const stats = renderer.render(t);
   updateHUD(stats, t);
-  codePanel.update(t, LOOP_DURATION);
 }
 
 // Initial render & start loop
 const initialStats = renderer.render(t);
 updateHUD(initialStats, t);
-codePanel.update(t, LOOP_DURATION);
 requestAnimationFrame(step);

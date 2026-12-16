@@ -40,8 +40,7 @@ body {
 }
 
 .frame {
-  width: min(100%, 620px, calc((100vh - 96px) * 0.86));
-  height: min(100%, 900px);
+  width: min(100%, 820px, calc((100vh - 70px) * 1.25));
   display: flex;
   flex-direction: column;
   background: var(--frame-bg);
@@ -232,114 +231,6 @@ body {
   }
 }
 
-/* Divider Bar */
-.divider-bar {
-  height: 30px;
-  flex-shrink: 0;
-  background: var(--divider-bg);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 0 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.divider-left,
-.divider-right {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.file-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #68d391;
-  box-shadow: 0 0 8px rgba(104, 211, 145, 0.65);
-  transition: background 0.4s ease, box-shadow 0.4s ease;
-}
-
-.file-name {
-  color: #cbd5e1;
-  font-weight: 500;
-}
-
-.status-pulse {
-  color: #68d391;
-  font-size: 13px;
-  line-height: 1;
-}
-
-/* Bottom Code Panel (~33%) */
-.code-panel {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  background: var(--code-bg);
-  overflow: hidden;
-  padding: 0 14px;
-}
-
-.code-scroll {
-  font-size: 11px;
-  line-height: 1.55;
-  will-change: transform;
-  padding: 14px 0;
-  white-space: pre;
-}
-
-.code-line {
-  display: flex;
-  gap: 14px;
-}
-
-.ln {
-  width: 3ch;
-  text-align: right;
-  color: #3a4659;
-  user-select: none;
-  flex-shrink: 0;
-}
-
-.lc {
-  color: #b8c5d9;
-}
-
-/* Syntax Highlighting */
-.tok-kw { color: #c792ea; }
-.tok-def { color: #82aaff; }
-.tok-fn { color: #82aaff; }
-.tok-num { color: #f78c6c; }
-.tok-str { color: #c3e88d; }
-.tok-com { color: #54647a; font-style: italic; }
-.tok-op { color: #89ddff; }
-.tok-self { color: #ffcb6b; }
-.tok-np { color: #7fdbca; }
-
-.code-fade-top,
-.code-fade-bottom {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 22px;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.code-fade-top {
-  top: 0;
-  background: linear-gradient(to bottom, var(--code-bg), transparent);
-}
-
-.code-fade-bottom {
-  bottom: 0;
-  background: linear-gradient(to top, var(--code-bg), transparent);
-}
-
 /* Share Modal */
 .hidden {
   display: none !important;
@@ -483,17 +374,13 @@ body {
 
   .frame {
     width: 100%;
-    height: 100%;
     border-radius: 0;
-    border: none;
+    border-left: none;
+    border-right: none;
   }
 
   .hud-telemetry {
     font-size: 10px;
     gap: 8px;
-  }
-
-  .code-scroll {
-    font-size: 10px;
   }
 }
