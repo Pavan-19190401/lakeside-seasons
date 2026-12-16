@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>lakeside.py — summer, autumn &amp; winter</title>
+  <meta name="description" content="A seasonal dot-matrix lakeside scene: summer, autumn &amp; winter." />
+  <meta property="og:title" content="lakeside.py — summer, autumn &amp; winter" />
+  <meta property="og:description" content="Animated dot-matrix lakeside willow, rope swing, shimmering water &amp; scrolling procedural code." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#05070b" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="stage">
+    <section class="frame" aria-label="Lakeside seasonal simulation">
+      <!-- Slim Top Control Bar (keeps canvas 100% unobstructed) -->
+      <header class="top-bar">
+        <div class="season-pills" role="group" aria-label="Season selector">
+          <button type="button" class="ctrl-btn active" data-season="auto" title="Auto loop (18s)">auto</button>
+          <button type="button" class="ctrl-btn" data-season="summer" title="Jump to summer">summer</button>
+          <button type="button" class="ctrl-btn" data-season="autumn" title="Jump to autumn">autumn</button>
+          <button type="button" class="ctrl-btn" data-season="winter" title="Jump to winter">winter</button>
+        </div>
+        <div class="action-pills">
+          <button type="button" class="ctrl-btn" id="playPauseBtn" title="Pause or resume">pause</button>
+          <button type="button" class="ctrl-btn" id="soundBtn" title="Toggle ambient sound">sound: off</button>
+          <button type="button" class="ctrl-btn ctrl-send" id="openShareBtn" title="Personalize &amp; send link">send</button>
+        </div>
+      </header>
+
+      <!-- Top Panel: Dot-Matrix Scene -->
+      <div class="canvas-panel" id="canvasPanel">
+        <canvas id="sceneCanvas"></canvas>
+
+        <!-- Personalized dedication note (shown only when ?to= or ?note= is present) -->
+        <div class="dedication-overlay hidden" id="dedicationOverlay">
+          <div class="dedication-to" id="dedicationTo"></div>
+          <div class="dedication-note" id="dedicationNote"></div>
+        </div>
+
+        <!-- Top-right loop timestamp -->
+        <div class="hud-time" id="hudTime">t 00.00s</div>
+
+        <!-- Bottom-left watermark + live telemetry -->
+        <div class="hud-bottom-left">
+          <div class="hud-credit">inspired by @dwcminh.ascii</div>
+          <div class="hud-telemetry" id="hudTelemetry">
+            <span class="telemetry-season" id="hudSeason">summer</span>
+            <span>sparkles <span id="hudSparkles">0</span></span>
+            <span><span id="hudParticleLabel">leaves</span> <span id="hudParticles">0</span></span>
+            <span>swing <span id="hudSwing">+0.0°</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Divider Bar -->
+      <div class="divider-bar">
+        <div class="divider-left">
+          <span class="file-dot" id="seasonDot"></span>
+          <span class="file-name">lakeside.py</span>
+        </div>
+        <div class="divider-right">
+          <span class="status-pulse" id="statusDot">•</span>
+          <span id="statusText">running · 30 fps</span>
+        </div>
+      </div>
+
+      <!-- Bottom Panel: Scrolling Python Code -->
+      <div class="code-panel" id="codePanel">
+        <div class="code-fade-top"></div>
+        <div class="code-scroll" id="codeScroll"></div>
+        <div class="code-fade-bottom"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Share / Personalize Modal -->
+  <div class="modal-backdrop hidden" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="shareTitle">send this lakeside</h2>
+        <button type="button" class="modal-close" id="closeShareBtn" aria-label="Close">×</button>
+      </div>
+      <p class="modal-desc">Personalize an optional note or send the pure seasonal loop as a link.</p>
+
+      <label class="field">
+        <span>to (optional)</span>
+        <input type="text" id="inputTo" maxlength="40" placeholder="e.g. maya" />
+      </label>
+
+      <label class="field">
+        <span>note (optional)</span>
+        <textarea id="inputNote" rows="2" maxlength="140" placeholder="e.g. summer, autumn &amp; winter — thought of you"></textarea>
+      </label>
+
+      <label class="field">
+        <span>starting mode</span>
+        <select id="inputSeason">
+          <option value="auto">full seasonal loop (summer → autumn → winter)</option>
+          <option value="summer">summer</option>
+          <option value="autumn">autumn</option>
+          <option value="winter">winter</option>
+        </select>
+      </label>
+
+      <div class="link-preview-box">
+        <input type="text" id="shareUrlOutput" readonly aria-label="Shareable URL" />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary hidden" id="nativeShareBtn">share...</button>
+        <button type="button" class="btn-primary" id="copyLinkBtn">copy link to send</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
